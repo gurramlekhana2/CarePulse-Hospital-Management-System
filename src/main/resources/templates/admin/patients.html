@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients Directory | CarePulse Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex">
+
+    <!-- Admin Sidebar -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex-shrink-0 hidden md:flex flex-col justify-between p-6">
+        <div class="space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-lg">
+                    +
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-white leading-tight">Care<span class="text-teal-400">Pulse</span></h1>
+                    <span class="text-[10px] tracking-wider text-teal-400 font-semibold uppercase">Admin Console</span>
+                </div>
+            </div>
+
+            <nav class="space-y-1 text-sm font-semibold">
+                <a th:href="@{/admin/dashboard}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>📊</span>
+                    <span>Dashboard Overview</span>
+                </a>
+                <a th:href="@{/admin/appointments}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>📅</span>
+                    <span>Appointments</span>
+                </a>
+                <a th:href="@{/admin/doctors}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>🩺</span>
+                    <span>Manage Doctors</span>
+                </a>
+                <a th:href="@{/admin/patients}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-teal-600 text-white shadow-md shadow-teal-600/30">
+                    <span>👥</span>
+                    <span>Patients Directory</span>
+                </a>
+                <a th:href="@{/admin/billing}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>💳</span>
+                    <span>Billing & Invoices</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800">
+            <a th:href="@{/logout}" class="block text-center w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-400 hover:text-rose-300 text-xs font-bold transition">
+                Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-900">Hospital Patient Records</h2>
+                <p class="text-xs text-slate-500">Master database of registered patients and clinical profiles</p>
+            </div>
+            <a th:href="@{/admin/dashboard}" class="text-xs font-bold text-teal-600 hover:underline">&larr; Back to Dashboard</a>
+        </header>
+
+        <main class="p-6 sm:p-8 space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-900">Registered Patients (<span th:text="${patients.size()}">0</span>)</h3>
+                    <span class="text-xs text-slate-400">Electronic Health Records (EHR)</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] font-bold tracking-wider">
+                            <tr>
+                                <th class="px-6 py-3.5">Patient ID</th>
+                                <th class="px-6 py-3.5">Name</th>
+                                <th class="px-6 py-3.5">Username</th>
+                                <th class="px-6 py-3.5">Contact Details</th>
+                                <th class="px-6 py-3.5">Registration Date</th>
+                                <th class="px-6 py-3.5 text-right">Access</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr th:each="pat : ${patients}" class="hover:bg-slate-50/80 transition">
+                                <td class="px-6 py-4 font-mono text-xs font-bold text-slate-400" th:text="'#PAT-' + ${pat.id}">#PAT-1</td>
+                                <td class="px-6 py-4">
+                                    <div class="font-bold text-slate-900" th:text="${pat.fullName}">Johnathan Doe</div>
+                                    <div class="text-xs text-slate-400">Patient ID: <span th:text="${pat.id}">1</span></div>
+                                </td>
+                                <td class="px-6 py-4 text-xs font-mono text-slate-600" th:text="${pat.username}">john_doe</td>
+                                <td class="px-6 py-4 text-xs">
+                                    <div class="text-slate-800 font-medium" th:text="${pat.email}">john@example.com</div>
+                                    <div class="text-slate-400" th:text="${pat.phone}">+1 555-0142</div>
+                                </td>
+                                <td class="px-6 py-4 text-xs text-slate-500" th:text="${#temporals.format(pat.createdAt, 'yyyy-MM-dd')}">2026-11-15</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">
+                                        Active File
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
