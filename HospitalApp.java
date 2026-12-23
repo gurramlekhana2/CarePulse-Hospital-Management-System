@@ -153,7 +153,7 @@ public class HospitalApp {
     public static void main(String[] args) throws IOException {
         initSampleData();
 
-        int port = 8080;
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
         server.createContext("/", new MainHandler());
