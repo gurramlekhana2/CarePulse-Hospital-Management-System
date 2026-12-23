@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Doctors | CarePulse Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex">
+
+    <!-- Admin Sidebar -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex-shrink-0 hidden md:flex flex-col justify-between p-6">
+        <div class="space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-lg">
+                    +
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-white leading-tight">Care<span class="text-teal-400">Pulse</span></h1>
+                    <span class="text-[10px] tracking-wider text-teal-400 font-semibold uppercase">Admin Console</span>
+                </div>
+            </div>
+
+            <nav class="space-y-1 text-sm font-semibold">
+                <a th:href="@{/admin/dashboard}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>📊</span>
+                    <span>Dashboard Overview</span>
+                </a>
+                <a th:href="@{/admin/appointments}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>📅</span>
+                    <span>Appointments</span>
+                </a>
+                <a th:href="@{/admin/doctors}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-teal-600 text-white shadow-md shadow-teal-600/30">
+                    <span>🩺</span>
+                    <span>Manage Doctors</span>
+                </a>
+                <a th:href="@{/admin/patients}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>👥</span>
+                    <span>Patients Directory</span>
+                </a>
+                <a th:href="@{/admin/billing}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition">
+                    <span>💳</span>
+                    <span>Billing & Invoices</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800">
+            <a th:href="@{/logout}" class="block text-center w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-400 hover:text-rose-300 text-xs font-bold transition">
+                Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-900">Hospital Medical Staff & Doctors</h2>
+                <p class="text-xs text-slate-500">Manage physician directory, consulting hours, and fee schedules</p>
+            </div>
+            <a th:href="@{/admin/dashboard}" class="text-xs font-bold text-teal-600 hover:underline">&larr; Back to Dashboard</a>
+        </header>
+
+        <main class="p-6 sm:p-8 space-y-8">
+
+            <!-- Add Doctor Section / Form -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mr-2 text-sm font-bold">+</span>
+                    Register New Specialist Physician
+                </h3>
+
+                <form th:action="@{/admin/doctors/add}" method="post" class="space-y-4">
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Doctor Name *</label>
+                            <input type="text" name="name" required placeholder="Dr. Sophia Patel"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Specialization *</label>
+                            <input type="text" name="specialization" required placeholder="Cardiologist, Neurologist, etc."
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Department *</label>
+                            <select name="department" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="General Medicine">General Medicine</option>
+                                <option value="Oncology">Oncology</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Email</label>
+                            <input type="email" name="email" required placeholder="doctor@hospital.org"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Phone</label>
+                            <input type="tel" name="phone" required placeholder="+1 555-0123"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Qualification</label>
+                            <input type="text" name="qualification" required placeholder="MD, PhD, FACS"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Experience (Years)</label>
+                            <input type="number" name="experienceYears" required min="1" value="5"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Consultation Fee ($) *</label>
+                            <input type="number" step="0.01" name="consultationFee" required value="120.00"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Available Days *</label>
+                            <input type="text" name="availableDays" required placeholder="Monday - Friday"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Available Hours *</label>
+                            <input type="text" name="availableTime" required placeholder="09:00 AM - 02:00 PM"
+                                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-slate-50">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 text-right">
+                        <button type="submit" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl shadow-md text-xs transition">
+                            Save Doctor Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Doctors Table -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200">
+                    <h3 class="font-bold text-slate-900">Registered Medical Doctors (<span th:text="${doctors.size()}">0</span>)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] font-bold tracking-wider">
+                            <tr>
+                                <th class="px-6 py-3.5">Doctor</th>
+                                <th class="px-6 py-3.5">Specialization & Dept</th>
+                                <th class="px-6 py-3.5">Contact</th>
+                                <th class="px-6 py-3.5">Schedule</th>
+                                <th class="px-6 py-3.5">Fee</th>
+                                <th class="px-6 py-3.5">Status</th>
+                                <th class="px-6 py-3.5 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr th:each="doc : ${doctors}" class="hover:bg-slate-50/80 transition">
+                                <td class="px-6 py-4">
+                                    <div class="font-bold text-slate-900" th:text="${doc.name}">Dr. Name</div>
+                                    <div class="text-xs text-slate-400" th:text="${doc.qualification} + ' (' + ${doc.experienceYears} + ' yrs exp)'">MD, 10 yrs</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="font-semibold text-teal-600" th:text="${doc.specialization}">Specialty</div>
+                                    <div class="text-xs text-slate-500" th:text="${doc.department}">Department</div>
+                                </td>
+                                <td class="px-6 py-4 text-xs">
+                                    <div class="text-slate-700" th:text="${doc.phone}">Phone</div>
+                                    <div class="text-slate-400" th:text="${doc.email}">Email</div>
+                                </td>
+                                <td class="px-6 py-4 text-xs">
+                                    <div class="font-medium text-slate-800" th:text="${doc.availableDays}">Mon-Fri</div>
+                                    <div class="text-slate-400" th:text="${doc.availableTime}">09:00 - 13:00</div>
+                                </td>
+                                <td class="px-6 py-4 font-bold text-slate-900" th:text="'$' + ${doc.consultationFee}">
+                                    $150.00
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span th:if="${doc.active}" class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Active</span>
+                                    <span th:if="${!doc.active}" class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Inactive</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <form th:action="@{/admin/doctors/toggle/{id}(id=${doc.id})}" method="post">
+                                        <button type="submit" class="px-3 py-1 border border-slate-200 hover:bg-slate-100 rounded-lg text-xs font-medium text-slate-600 transition"
+                                                th:text="${doc.active ? 'Deactivate' : 'Activate'}">
+                                            Toggle
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
